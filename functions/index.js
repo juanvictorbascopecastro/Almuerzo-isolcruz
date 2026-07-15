@@ -142,3 +142,5 @@ exports.disableUserAccess = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError("internal", "Error al procesar la solicitud.");
   }
 });
+
+

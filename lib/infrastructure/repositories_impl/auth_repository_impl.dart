@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -21,10 +22,38 @@ class AuthRepositoryImpl implements IAuthRepository {
   // Stream para obtener el estado de la autenticación
   @override
   Stream<UserModel?> get authStateChanges {
-    return _auth.authStateChanges().asyncMap((User? firebaseUser) async {
-      if (firebaseUser == null) return null;
-      return await getCurrentUser();
-    });
+    StreamSubscription<User?>? authSub;
+    StreamSubscription<DocumentSnapshot>? firestoreSub;
+
+    late StreamController<UserModel?> controller;
+
+    controller = StreamController<UserModel?>.broadcast(
+      onListen: () {
+        authSub = _auth.authStateChanges().listen((User? firebaseUser) {
+          firestoreSub?.cancel();
+          if (firebaseUser == null) {
+            controller.add(null);
+          } else {
+            firestoreSub = _usersRef.doc(firebaseUser.uid).snapshots().listen((snapshot) {
+              if (snapshot.exists && snapshot.data() != null) {
+                controller.add(UserModel.fromMap(
+                  snapshot.data() as Map<String, dynamic>,
+                  snapshot.id,
+                ));
+              } else {
+                controller.add(null);
+              }
+            });
+          }
+        });
+      },
+      onCancel: () {
+        authSub?.cancel();
+        firestoreSub?.cancel();
+      },
+    );
+
+    return controller.stream;
   }
 
   // Obtener el usuario actual

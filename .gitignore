@@ -49,3 +49,5 @@ app.*.map.json
 /ios/Runner/GoogleService-Info.plist
 /ios/Runner.xcworkspace/GoogleService-Info.plist
 pubspec.lock
+venv/
+.vscode

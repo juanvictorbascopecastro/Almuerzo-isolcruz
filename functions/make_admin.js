@@ -5,7 +5,7 @@ admin.initializeApp({
 });
 
 async function makeAdmin() {
-  const email = "victobasco@gmail.com";
+  const email = "jacksonperz@gmail.com";
   try {
     const userRecord = await admin.auth().getUserByEmail(email);
     const currentClaims = userRecord.customClaims || {};
@@ -23,4 +23,4 @@ async function makeAdmin() {
   }
 }
 
-// makeAdmin();
+makeAdmin();

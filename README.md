@@ -94,7 +94,7 @@ Si deseas ejecutar tu aplicación Flutter en iOS y generar todos los archivos ne
 - **Renombrar el paquete de la aplicación (Android/iOS):**
 
   ```bash
-  dart run change_app_package_name:main com.futbol.mundial
+  dart run change_app_package_name:main com.isolcruz.almuerzo
   ```
 
 - **Generar el ícono de la aplicación (launcher icon):**
